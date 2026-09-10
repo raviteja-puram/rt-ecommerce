@@ -1,0 +1,128 @@
+
+
+.order-product img{
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    
+}
+
+.order-status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.order-details-page{
+    display : flex;
+    margin-left: 50px;
+    gap: 50px;
+   
+}
+
+.order-details-page h1{
+    width: 200px;
+    height: 50px;
+}
+
+.order-info,
+.products-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin : 20px 0;
+    
+}
+
+.order-status.pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.order-status.confirmed {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.order-status.shipped {
+    background-color: #cff4fc;
+    color: #055160;
+}
+
+.order-status.delivered {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.order-tracker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 40px 0;
+    width: 100%;
+}
+
+.status-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+}
+
+.status-step span {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #ddd;
+    color: #777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.status-step p {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status-step.active span {
+    background: #28a745;
+    color: white;
+}
+
+.status-step.active p {
+    color: #28a745;
+}
+
+.status-line {
+    height: 4px;
+    width: 80px;
+    background: #ddd;
+    margin-bottom: 25px;
+}
+
+.status-line.active {
+    background: #28a745;
+}
+
+.cancel-order-btn {
+    margin: 0 50px 30px 50px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #dc3545;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    
+}
+
+.cancel-order-btn:hover {
+    background: #b02a37;
+}
+

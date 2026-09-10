@@ -1,0 +1,38 @@
+
+.register-page{
+    display: flex;
+    padding: 50px 100px;
+    flex-direction: column;
+
+}
+
+.register-page input{
+    display: inline-block;
+    padding: 10px 20px;
+    margin-left : 25px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    width: 290px;
+   
+}
+
+.register-page button{
+    padding : 10px 20px;
+    border-radius: 10px;
+    color: red;
+    background-color: white;
+    margin: 25px 0;
+    font-weight: bold;
+}
+
+.register-fields{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+}
+
+
+
+
+

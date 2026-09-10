@@ -1,0 +1,19 @@
+ .footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-content{
+    flex : 1;
+    gap: 10px;
+}
+
+.footer-content a{
+    gap : 10px;
+}
+
+.all-rights{
+    margin-top : auto;
+}

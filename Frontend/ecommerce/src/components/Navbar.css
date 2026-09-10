@@ -1,0 +1,66 @@
+
+.navbar{
+    display : flex;
+    justify-content: space-between;
+    align-items : center;
+    padding:15px 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    top : 0;
+
+}
+
+.logo{
+    flex:1;
+    font-size: 20px;
+    font-weight : 700;
+    color:blue;
+}
+
+.search-bar{
+    flex:2;
+    display: flex;
+    margin-right:100px;
+    
+}
+
+.search-bar input{
+    flex : 1;
+    display: flex;
+    padding : 10px ;
+    border-radius: 10px;
+    outline: none;
+    
+    
+}
+
+.navbar-links{
+    flex:1;
+    display: flex;
+    gap: 15px;
+}
+
+.navbar-links button{
+    display: flex;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    color : red;
+}
+
+.navbar-links a{
+    display: flex;
+    align-items: center;
+    gap :5px;
+
+}
+
+.user-section{
+    display : flex;
+    gap: 12px;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.username{
+    white-space: nowrap;
+}

@@ -1,0 +1,51 @@
+.product-details{
+    max-width : 1100px;
+    height: 700px;
+    display : flex;
+    gap : 50px;
+}
+
+.product-image{
+    width : 300px;
+    height: 400px;
+    display: flex;
+}
+
+.product-image img{
+    width : 300px;
+    height : 400px;
+    object-fit: contain;
+}
+
+.buttons{
+    display: flex;
+    gap:40px;
+}
+
+.cart-btn{
+    padding : 10px 20px;
+    border-radius : 10px;
+    font-size : 15px;
+    color: blue;
+    background-color : white;
+    cursor : pointer;
+}
+
+.wish-btn{
+    padding : 10px 20px;
+    border-radius: 10px;
+    font-size:15px;
+    color:rgb(16, 226, 72);
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.buy-btn{
+    padding : 10px 20px;
+    border-radius: 10px;
+    font-size:15px;
+    color: green;
+    cursor:pointer;
+    font-weight:bold;
+}
+

@@ -1,0 +1,30 @@
+
+.hero{
+    display : flex;
+    height : 250px;
+    background-color: rgb(84, 128, 208); 
+     /* background:linear-gradient(135deg,#4f46e5,#2563eb); */
+    justify-content: center;
+    color: white;
+}
+
+.hero-content h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.hero-content button{
+    padding:12px 28px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:white;
+    color:#2563eb;
+    font-size:18px;
+    font-weight:bold;
+}
