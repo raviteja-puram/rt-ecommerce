@@ -19,6 +19,7 @@ urlpatterns = [
     path("api/orders/<int:id>/cancel/",views.cancel_order , name = "cancel_order"),
     path("api/register/" , views.register_user),
     path("api/login/", views.login_user),
+    path("api/user/", views.current_user, name="current_user"),
 ]
 
 if settings.DEBUG:

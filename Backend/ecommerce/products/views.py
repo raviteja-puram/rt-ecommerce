@@ -352,5 +352,13 @@ def cancel_order(request, id):
         status=status.HTTP_200_OK
     )
 
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def current_user(request):
+    return Response({
+        "username": request.user.username,
+        "email": request.user.email
+    })
+
 def products(request):
     return HttpResponse("Products")

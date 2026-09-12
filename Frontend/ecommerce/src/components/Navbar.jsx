@@ -1,9 +1,10 @@
 import './Navbar.css';
-import { FaShoppingCart, FaHome, FaHeart} from 'react-icons/fa';
+import { FaShoppingCart, FaHome, FaHeart , FaUserCircle} from 'react-icons/fa';
 import {Link} from 'react-router-dom';
 import {useState , useEffect} from 'react';
 import { getCart } from "../utils/cart";
 import { getWishlist } from "../utils/wishlist";
+import api from "../services/api";
 
 function Navbar({searchTerm , setSearchTerm}){
 
@@ -13,6 +14,8 @@ function Navbar({searchTerm , setSearchTerm}){
     const [username, setUsername] = useState(
         localStorage.getItem("username") || ""
     );
+    const [showAccount, setShowAccount] = useState(false);
+    const [email, setEmail] = useState("");
 
     const handleLogout = () => {
         localStorage.removeItem("access");
@@ -37,6 +40,25 @@ function Navbar({searchTerm , setSearchTerm}){
         };
 
     }, []);
+
+    useEffect(() => {
+        const fetchUser = async () => {
+            if (!isLoggedIn) {
+                return;
+            }
+
+            try {
+                const response = await api.get("user/");
+
+                setUsername(response.data.username);
+                setEmail(response.data.email);
+            } catch (error) {
+                console.error("Failed to fetch user details:", error);
+            }
+        };
+
+        fetchUser();
+    }, [isLoggedIn]);
 
     const [cartCount, setCartCount] = useState(0);
     const [wishlistCount, setWishlistCount] = useState(0);
@@ -116,22 +138,36 @@ function Navbar({searchTerm , setSearchTerm}){
                     <span>Orders</span>
                 </Link>
                 {isLoggedIn ? (
-                    <div className = "user-section">
-                        <span className = "username">
-                            Welcome, {username}
-                        </span>
-                        <button onClick = {handleLogout}>
-                            Logout
+                    <div className="user-section">
+                        <button
+                            className="account-btn"
+                            onClick={() => setShowAccount(!showAccount)}
+                        >
+                            <FaUserCircle/>
+                            <span>Account</span>
+                            <span>{showAccount ? "▴" : "▾"}</span>
                         </button>
+
+                        {showAccount && (
+                            <div className="account-dropdown">
+                                <p>
+                                    <strong>{username}</strong> 
+                              
+                                <br/> <br/>
+                                    <strong>{email}</strong> 
+                                </p>
+
+                                <button onClick={handleLogout}>
+                                    Logout
+                                </button>
+                            </div>
+                        )}
                     </div>
                 ) : (
-                    <Link to = "/login">
-                        <button>
-                            Login
-                        </button>
+                    <Link to="/login">
+                        <button><FaUserCircle/>Login</button>
                     </Link>
                 )}
-                
             </div>
 
         </div>

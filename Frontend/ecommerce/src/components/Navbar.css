@@ -44,7 +44,9 @@
     padding: 10px 15px;
     border-radius: 10px;
     cursor: pointer;
-    color : red;
+    background: rgb(230, 95, 95);
+    color : rgb(244, 242, 242);
+    font-weight: bold;
 }
 
 .navbar-links a{
@@ -63,4 +65,47 @@
 
 .username{
     white-space: nowrap;
+}
+
+.user-section {
+    position: relative;
+}
+
+.account-btn {
+    cursor: pointer;
+    background: none !important;
+    border: none;
+    font-size: 16px;
+    background-color:none !important;
+    color: rgb(235, 94, 94) !important;
+
+}
+
+.account-dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 120px;
+    padding: 10px 15px;
+    background-color: rgba(122, 121, 121, 0.526);
+    border: 2px solid #dddddd;
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    justify-content: center;
+}
+
+.account-dropdown p {
+    margin: 8px 0;
+    text-align: center;
+}
+
+.account-dropdown button {
+    width : 100%;
+    margin-top: 5px;
+    cursor: pointer;
+    background-color: rgba(235, 76, 76, 0.087);
+    color:white;
+    justify-content: center;
+    font-weight: bold;
 }
