@@ -104,8 +104,34 @@
     width : 100%;
     margin-top: 5px;
     cursor: pointer;
-    background-color: rgba(235, 76, 76, 0.087);
-    color:white;
+    background-color: rgb(157, 36, 36);
+    color:rgb(248, 243, 243);
     justify-content: center;
     font-weight: bold;
+}
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        flex: 1;
+    }
+
+    .search-bar {
+        order: 3;
+        flex: 100%;
+        margin-right: 0;
+    }
+
+    .navbar-links {
+        flex: 2;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
 }

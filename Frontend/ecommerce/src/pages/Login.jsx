@@ -32,10 +32,7 @@ function Login() {
 
         try {
 
-            const response = await api.post(
-                "token/",
-                formData
-            );
+            const response = await api.post("token/",formData);
 
             localStorage.setItem("access", response.data.access);
             localStorage.setItem("refresh", response.data.refresh);
