@@ -5,13 +5,9 @@ import {FaGithub, FaLinkedin} from 'react-icons/fa';
 
 function Footer(){
     return(
-        
         <div className = "footer">
-
             <h2>RT Store</h2>
-
             <p>Your One-Stop Shop for Electronics</p>
-
             <div className = "footer-content">
                 <p>Follow us</p>
                 <a href = "https://github.com/Ravi-Teja-01">
@@ -21,9 +17,7 @@ function Footer(){
                 <a href ="https://www.linkedin.com/in/raviteja-puram">
                 <FaLinkedin/>
                     <span>LinkedIn</span>
-                
                 </a>
-            
             </div>
             <div className = "all-rights">
                 <p>
@@ -32,7 +26,6 @@ function Footer(){
             </div>
 
         </div>
-        
     )
 }
 

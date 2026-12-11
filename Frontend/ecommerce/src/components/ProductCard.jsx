@@ -6,10 +6,8 @@ import {useState, useEffect} from "react";
 import { addToCart } from "../utils/cart";
 
 function ProductCard({ product }){
-
     const navigate = useNavigate();
     const [isWishlisted , setIsWishlisted] = useState(false);
-    
     useEffect(() => {
         const wishlist = getWishlist();
         const exists = wishlist.some((item) => item.id === product.id );
@@ -17,7 +15,6 @@ function ProductCard({ product }){
     } , [product.id]);
 
     const handleWishlist = () => {
-
         if (isWishlisted) {
             removeFromWishlist(product.id);
             setIsWishlisted(false);
@@ -25,28 +22,22 @@ function ProductCard({ product }){
             addToWishlist(product);
             setIsWishlisted(true);
         }
-
     };
 
     const handleAddToCart = () => {
-
         if (product.stock !== "Available") {
             alert("This product is currently out of stock.");
             return;
         }
-
         addToCart(product);
-
         alert("Product added to cart.");
     };
 
     const handleBuyNow = () => {
-
         if (product.stock !== "Available") {
             alert("This product is currently out of stock.");
             return;
         }
-
         navigate("/checklist", {
             state: {
                 buyNowItem: {
@@ -103,8 +94,7 @@ function ProductCard({ product }){
                 </button>
 
             </div>
-            
-            
+             
         </div>
     )
 }

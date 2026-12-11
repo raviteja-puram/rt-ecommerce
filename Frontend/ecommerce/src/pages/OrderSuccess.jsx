@@ -4,14 +4,11 @@ import './OrderSuccess.css';
 function OrderSuccess() {
 
     const location = useLocation();
-
     const order = location.state?.order;
-
     if (!order) {
         return (
             <div>
                 <h2>Order information not found.</h2>
-
                 <Link to="/">
                     Go to Home
                 </Link>
@@ -21,21 +18,15 @@ function OrderSuccess() {
 
     return (
         <div className="order-success">
-
             <h1>🎉 Order Placed Successfully!</h1>
-
             <h2>Order #{order.id}</h2>
-
             <p>
                 Thank you, <strong>{order.customer_name}</strong>! <br/><br/>
-           
+
                 Your order has been placed successfully.
             </p>
-
             <div className="success-details">
-
                 <h3>Order Details</h3>
-
                 <p>
                     <strong>Order ID:</strong> #{order.id} <br/> <br/>
                 

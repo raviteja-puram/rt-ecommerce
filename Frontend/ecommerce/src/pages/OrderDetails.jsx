@@ -6,7 +6,6 @@ import "./OrderDetails.css";
 function OrderDetails() {
 
     const { id } = useParams();
-
     const [order, setOrder] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -17,41 +16,29 @@ function OrderDetails() {
     const fetchOrder = async () => {
         try {
             const response = await api.get(`orders/${id}/`);
-
             console.log(response.data);
-
             setOrder(response.data);
-
         } catch (error) {
             console.error("Failed to fetch order:", error);
         } finally {
             setLoading(false);
         }
     };
-
     const handleCancelOrder = async () => {
-
         const confirmed = window.confirm(
             "Are you sure you want to cancel this order?"
         );
-
         if (!confirmed) {
             return;
         }
-
         try {
-
             await api.post(`orders/${id}/cancel/`);
-
             alert("Order cancelled successfully.");
 
             // Fetch updated order status
             fetchOrder();
-
         } catch (error) {
-
             console.error("Failed to cancel order:", error);
-
             alert(
                 error.response?.data?.error ||
                 "Failed to cancel order."
@@ -70,11 +57,8 @@ function OrderDetails() {
     return (
         <>
         <div className="order-details-page">
-
             <div className="order-info">
-
                 <h1>Order #{order.id}</h1>
-
                 <strong>Status:</strong>{" "}
                 {/* <span className={`order-status ${order.status}`}>
                     {order.status}

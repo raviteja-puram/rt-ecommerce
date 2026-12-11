@@ -6,18 +6,15 @@ import './Login.css';
 function Login() {
 
     const navigate = useNavigate();
-    
     const [formData, setFormData] = useState({
         username: "",
         password: ""
     });
 
     const [error, setError] = useState("");
-
     const handleChange = (e) => {
 
         const { name, value } = e.target;
-
         setFormData({
             ...formData,
             [name]: value
@@ -25,11 +22,8 @@ function Login() {
     };
 
     const handleSubmit = async (e) => {
-
         e.preventDefault();
-
         setError("");
-
         try {
 
             const response = await api.post("token/",formData);
@@ -48,9 +42,7 @@ function Login() {
             navigate("/");
 
         } catch (error) {
-
             console.error(error);
-
             setError(
                 "Invalid username or password"
             );
@@ -59,15 +51,12 @@ function Login() {
 
     return (
         <div className="login-page">
-
             <h1>Login</h1>
-
             {error && (
                 <p className="login-error">
                     {error}
                 </p>
             )}
-
             <form onSubmit={handleSubmit}>
 
                 <div className = "login-fields">
@@ -79,7 +68,6 @@ function Login() {
                             value={formData.username}
                             onChange={handleChange}
                         />
-
                     </strong>
                     <strong>Password :
                         <input
@@ -94,7 +82,6 @@ function Login() {
                     <button type="submit">
                         Login
                     </button>
-                
             </form>
             <p>
                 Don't have an account?{" "}

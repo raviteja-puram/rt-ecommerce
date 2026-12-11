@@ -16,29 +16,23 @@ function Navbar({searchTerm , setSearchTerm}){
     );
     const [showAccount, setShowAccount] = useState(false);
     const [email, setEmail] = useState("");
-
     const handleLogout = () => {
         localStorage.removeItem("access");
         localStorage.removeItem("refresh");
         localStorage.removeItem("username");
-
         setIsLoggedIn(false);
         setUsername("");
     };
 
     useEffect(() => {
-
         const handleLogin = () => {
             setIsLoggedIn(true);
             setUsername(localStorage.getItem("username") || "");
         };
-
         window.addEventListener("login", handleLogin);
-
         return () => {
             window.removeEventListener("login", handleLogin);
         };
-
     }, []);
 
     useEffect(() => {
@@ -46,64 +40,43 @@ function Navbar({searchTerm , setSearchTerm}){
             if (!isLoggedIn) {
                 return;
             }
-
             try {
                 const response = await api.get("user/");
-
                 setUsername(response.data.username);
                 setEmail(response.data.email);
             } catch (error) {
                 console.error("Failed to fetch user details:", error);
             }
         };
-
         fetchUser();
     }, [isLoggedIn]);
-
     const [cartCount, setCartCount] = useState(0);
     const [wishlistCount, setWishlistCount] = useState(0);
-
     useEffect(() => {
-
         const updateCartCount = () => {
-
             const cart = getCart();
-
             const count = cart.reduce(
                 (total, item) => total + item.quantity,
                 0
             );
-
             setCartCount(count);
         };
-
         updateCartCount();
-
         window.addEventListener("cartUpdated", updateCartCount);
-
         return () => {
             window.removeEventListener("cartUpdated", updateCartCount);
         };
-
     }, []);
-
     useEffect(() => {
-
         const updateWishlistCount = () => {
-
             const wishlist = getWishlist();
-
             setWishlistCount(wishlist.length);
         };
-
         updateWishlistCount();
-
         window.addEventListener("wishlistUpdated",updateWishlistCount);
-
         return () => {
             window.removeEventListener("wishlistUpdated",updateWishlistCount);
         };
-
     }, []);
 
     return(

@@ -22,7 +22,6 @@ function Checkout() {
     });
 
     useEffect(() => {
-
         if (!isLoggedIn) {
             navigate("/login");
         }
@@ -32,19 +31,15 @@ function Checkout() {
     useEffect(() => {
 
         if (location.state?.buyNowItem) {
-
             setCartItems([
                 location.state.buyNowItem
             ]);
 
         } else {
-
             setCartItems(getCart());
-
         }
 
     }, [location.state]);
-
     const handleChange = (e) => {
         const { name, value } = e.target;
 
@@ -53,11 +48,9 @@ function Checkout() {
             [name]: value
         });
     };
-
     const totalAmount = cartItems.reduce((total, item) => {
         return total + Number(item.price) * item.quantity;
     }, 0);
-
     const handlePlaceOrder = async (e) => {
         e.preventDefault();
         // Validate customer name
@@ -85,12 +78,9 @@ function Checkout() {
 
         try {
             setLoading(true);
-
             const orderData = {
                 ...customer,
-
                 total_amount: totalAmount,
-
                 items: cartItems.map((item) => ({
                     product: item.id,
                     quantity: item.quantity,
@@ -99,26 +89,19 @@ function Checkout() {
             };
 
             console.log("Sending order:", orderData);
-
             const response = await api.post("orders/", orderData);
             console.log("Order created:", response.data);
 
             // Clear purchased items from cart
             if (location.state?.buyNowItem) {
-
                 const purchasedId = location.state.buyNowItem.id;
-
                 const updatedCart = getCart().filter(
                     item => item.id !== purchasedId
                 );
-
                 saveCart(updatedCart);
-
             } else {
-
                 // Entire cart was purchased
                 saveCart([]);
-
             }
 
             // Go to order success page
@@ -130,7 +113,6 @@ function Checkout() {
 
         } catch (error) {
             console.error("Order failed:", error);
-
             alert(
                 error.response?.data?.error ||
                 "Failed to place order. Please try again."
@@ -142,15 +124,10 @@ function Checkout() {
 
     return (
         <div className="checkout-page">
-
             <h1>Checkout</h1>
-
             <form onSubmit={handlePlaceOrder}>
-
                 <div className="customer-details">
-
                     <h2>Customer Details</h2>
-
                     <div className = "customer-info">
                     <input
                         type="text"
@@ -195,47 +172,36 @@ function Checkout() {
                         onChange={handleChange}
                         required
                     />
-
                     </div>
-
                 </div>
 
 
                 {/* Order Summary */}
 
                 <div className="order-summary">
-
                     <h2>Order Summary</h2>
-
                     {cartItems.map((item) => (
                         <div key={item.id}>
-
                             <h3>{item.name}</h3>
-
                             <p>
                                 ₹{Number(item.price).toLocaleString("en-IN")}
                                 {" "}×{" "}
                                 {item.quantity}
                             </p>
-
                         </div>
                     ))}
 
                     <h2>
                         Total: ₹{totalAmount.toLocaleString("en-IN")}
                     </h2>
-
                 </div>
-
                 <button className = "order-btn"
                     type="submit"
                     disabled={loading}
                 >
                     {loading ? "Placing Order..." : "Place Order"}
                 </button>
-
             </form>
-
         </div>
     );
 }

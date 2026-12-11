@@ -5,11 +5,9 @@ import "./Wishlist.css";
 
 function Wishlist() {
     const [wishlistItems, setWishlistItems] = useState([]);
-
     const loadWishlist = () => {
         setWishlistItems(getWishlist());
     };
-
     useEffect(() => {
         loadWishlist();
     }, []);
@@ -17,28 +15,21 @@ function Wishlist() {
     return (
         <div className="wish-page">
             <h1>My Wishlist ❤️</h1>
-
             {wishlistItems.length === 0 ? (
                 <h3>Your wishlist is empty.</h3>
             ) : (
                 wishlistItems.map((item) => (
                     <div key={item.id} className="wish-image">
-
                         <img
                             src={`http://127.0.0.1:8000${item.image}`}
                             alt={item.name}
                         />
-
                         <div className="wish-info">
-
                             <h3>{item.name}</h3>
-
                             <p>
-                                Price : ₹{Number(item.price).toLocaleString("en-IN")}
-                            </p>
+                                Price : ₹{Number(item.price).toLocaleString("en-IN")} <br/> <br/>
 
-                            <p>
-                                Brand : {item.brand}
+                                Brand : {item.brand} <br/> <br/>
                             </p>
 
                             <p>
@@ -57,11 +48,9 @@ function Wishlist() {
                                             alert("This product is currently out of stock.");
                                             return;
                                         }
-
                                         addToCart(item);
                                         removeFromWishlist(item.id);
                                         loadWishlist();
-
                                         alert("Product added to cart.");
                                     }}
                                 >
@@ -69,7 +58,6 @@ function Wishlist() {
                                         ? "Add to Cart"
                                         : "Out of Stock"}
                                 </button>
-
                                 <button
                                     className="remove-btn"
                                     onClick={() => {

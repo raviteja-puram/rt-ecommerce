@@ -11,18 +11,13 @@ import {addToWishlist} from '../utils/wishlist'
 function ProductDetails() {
 
     const {id} = useParams();
-
     const[product , setProduct] = useState(null);
-
     const navigate = useNavigate();
-
     const handleAddToCart = () => {
-
         if (product.stock !== "Available") {
             alert("This product is currently out of stock.");
             return;
         }
-
         addToCart(product);
         navigate("/cart");
     };
@@ -31,7 +26,6 @@ function ProductDetails() {
         addToWishlist(product);
         navigate('/wishlist')
     };
-
     useEffect(() =>{
         fetchProduct();
     }, [id])

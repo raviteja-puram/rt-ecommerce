@@ -37,49 +37,37 @@ function Home({searchTerm}) {
     };
  
    const filteredProducts = products.filter((product) => {
-
     const matchesSearch =
         product.name.toLowerCase().includes(
             (searchTerm || "").toLowerCase()
         );
-
     const matchesCategory =
         selectedCategory === "All" ||
         product.category === selectedCategory;
-
     return matchesSearch && matchesCategory;
     });
-    
     const sortedProducts = [...filteredProducts].sort((a, b) => {
-
         if (sortOption === "price-low") {
             return Number(a.price) - Number(b.price);
         }
-
         if (sortOption === "price-high") {
             return Number(b.price) - Number(a.price);
         }
-
         if (sortOption === "name-az") {
             return a.name.localeCompare(b.name);
         }
-
         if (sortOption === "name-za") {
             return b.name.localeCompare(a.name);
         }
-
         return 0;
     });
-
     return (
         <>
          <Hero />
 
         <div className = "home">
             <h2>Products</h2>
-
             <div className="category-buttons">
-
                 <button
                     onClick={() => setSelectedCategory("All")}
                 >
@@ -96,7 +84,7 @@ function Home({searchTerm}) {
                 ))}
 
             </div>
-
+            
             <div className="sort-container">
                 <label>Sort By: </label>
 

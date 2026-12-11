@@ -6,7 +6,6 @@ import "./Register.css";
 function Register() {
 
     const navigate = useNavigate();
-
     const [formData, setFormData] = useState({
         username: "",
         email: "",
@@ -14,11 +13,8 @@ function Register() {
     });
 
     const [loading, setLoading] = useState(false);
-
     const handleChange = (e) => {
-
         const { name, value } = e.target;
-
         setFormData({
             ...formData,
             [name]: value
@@ -26,37 +22,26 @@ function Register() {
     };
 
     const handleRegister = async (e) => {
-
         e.preventDefault();
-
         try {
-
             setLoading(true);
-
             const response = await api.post(
                 "register/",
                 formData
             );
-
             alert(
                 response.data.message ||
                 "Registration successful."
             );
-
             navigate("/login");
-
         } catch (error) {
-
             console.error("Registration failed:", error);
 
             const errorMessage =
                 error.response?.data?.error ||
                 "Registration failed. Please try again.";
-
             alert(errorMessage);
-
         } finally {
-
             setLoading(false);
 
         }
@@ -65,11 +50,8 @@ function Register() {
     return (
 
         <div className="register-page">
-
                 <h1>Create Account</h1>
-
                 <form onSubmit={handleRegister}>
-                    
                     <div className = "register-fields">
                         <strong>Username : 
                         <input
@@ -81,7 +63,6 @@ function Register() {
                             required
                         />
                         </strong>
-
                         <strong>Email :
                         <input
                             type="email"
@@ -92,7 +73,6 @@ function Register() {
                             required
                         />
                         </strong>
-
                         <strong>Password :
                         <input
                             type="password"
@@ -113,8 +93,6 @@ function Register() {
                             : "Register"}
                     </button>
 
-                
-                    
                 </form>
 
                 <p>
@@ -123,8 +101,6 @@ function Register() {
                         Login
                     </Link>
                 </p>
-
-            
 
         </div>
     );
