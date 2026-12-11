@@ -32,7 +32,6 @@ class OrderItemSerializer(serializers.ModelSerializer):
         source="product.name",
         read_only=True
     )
-
     product_image = serializers.ImageField(
         source="product.image",
         read_only=True
