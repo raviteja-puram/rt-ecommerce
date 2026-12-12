@@ -21,7 +21,8 @@ function Wishlist() {
                 wishlistItems.map((item) => (
                     <div key={item.id} className="wish-image">
                         <img
-                            src={`http://127.0.0.1:8000${item.image}`}
+                            // src={`http://127.0.0.1:8000${item.image}`}
+                            src={item.image}
                             alt={item.name}
                         />
                         <div className="wish-info">

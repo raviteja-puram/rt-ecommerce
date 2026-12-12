@@ -64,7 +64,8 @@ function Orders() {
                                 className="order-item"
                             >
                                 <img
-                                    src={`http://127.0.0.1:8000${item.product_image}`}
+                                    // src={`http://127.0.0.1:8000${item.product_image}`}
+                                    src={item.product_image}
                                     alt={item.product_name}
                                 />
                                 <p>

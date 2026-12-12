@@ -51,7 +51,8 @@ function Cart() {
                     <div key={item.id} className = "cart-image">
                        
                         <img 
-                            src = {`http://127.0.0.1:8000${item.image}`}
+                            // src = {`http://127.0.0.1:8000${item.image}`}
+                            src = {item.image}
                             alt = {item.name}
                         />
                    

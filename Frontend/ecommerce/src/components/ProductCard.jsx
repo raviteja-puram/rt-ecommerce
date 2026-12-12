@@ -55,7 +55,8 @@ function ProductCard({ product }){
             
             <Link to = {`/product/${product.id}`}>
             <img 
-                src = {`http://127.0.0.1:8000${product.image}`}
+                // src = {`http://127.0.0.1:8000${product.image}`}
+                src = {product.image}
                 alt = {product.name}
             />
             </Link>
