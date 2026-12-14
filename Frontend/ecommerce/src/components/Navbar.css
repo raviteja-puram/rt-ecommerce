@@ -1,114 +1,177 @@
 
-.navbar{
-    display : flex;
+.navbar {
+    display: flex;
     justify-content: space-between;
-    align-items : center;
-    padding:15px 40px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    top : 0;
-
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    top: 0;
+    position: relative;
+    z-index: 100;
 }
 
-.logo{
-    flex:1;
+.logo {
+    flex: 1;
     font-size: 20px;
-    font-weight : 700;
-    color:blue;
+    font-weight: 700;
+    color: blue;
 }
 
-.search-bar{
-    flex:2;
+.search-bar {
+    flex: 2;
     display: flex;
-    margin-right:100px;
-    
+    margin-right: 100px;
 }
 
-.search-bar input{
-    flex : 1;
-    display: flex;
-    padding : 10px ;
+.search-bar input {
+    flex: 1;
+    padding: 10px;
     border-radius: 10px;
     outline: none;
-    
-    
 }
 
-.navbar-links{
-    flex:1;
+.navbar-links {
+    flex: 1;
     display: flex;
     gap: 15px;
 }
 
-.navbar-links button{
+.navbar-links button {
     display: flex;
     padding: 10px 15px;
     border-radius: 10px;
     cursor: pointer;
     background: rgb(230, 95, 95);
-    color : rgb(244, 242, 242);
+    color: rgb(244, 242, 242);
     font-weight: bold;
 }
 
-.navbar-links a{
+.navbar-links a {
     display: flex;
     align-items: center;
-    gap :5px;
-
-}
-
-.user-section{
-    display : flex;
-    gap: 12px;
-    align-items: center;
-    white-space: nowrap;
-}
-
-.username{
-    white-space: nowrap;
+    gap: 5px;
 }
 
 .user-section {
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
+/* Account button */
+
 .account-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     cursor: pointer;
     background: none !important;
     border: none;
-    font-size: 16px;
-    background-color:none !important;
-    color: rgb(235, 94, 94) !important;
-
+    font-size: 15px;
+    color: rgb(220, 85, 85) !important;
+    padding: 8px 10px !important;
 }
+
+.account-btn:hover {
+    color: rgb(170, 45, 45) !important;
+}
+
+/* Account dropdown */
 
 .account-dropdown {
     position: absolute;
-    top: 45px;
+    top: 48px;
     right: 0;
-    width: 120px;
-    padding: 10px 15px;
-    background-color: rgba(122, 121, 121, 0.526);
-    border: 2px solid #dddddd;
-    border-radius: 20px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    width: 280px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
     z-index: 1000;
+    box-sizing: border-box;
+}
+
+/* Profile section */
+
+.account-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Avatar */
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    background: #e9efff;
+    color: #3457b1;
+    display: flex;
+    align-items: center;
     justify-content: center;
+    font-size: 21px;
+    font-weight: 700;
 }
 
-.account-dropdown p {
-    margin: 8px 0;
-    text-align: center;
+/* Username and email */
+
+.profile-details {
+    flex: 1;
+    min-width: 0;
 }
 
-.account-dropdown button {
-    width : 100%;
-    margin-top: 5px;
+.profile-details h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222222;
+    font-family: Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.profile-details p {
+    margin: 0;
+    font-size: 12px;
+    color: #777777;
+    font-family: Arial, sans-serif;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* Divider */
+
+.account-divider {
+    height: 1px;
+    background: #eeeeee;
+    margin: 18px 0;
+}
+
+/* Logout button */
+
+.navbar-links .account-logout {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding: 11px;
+    border: none;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #d14343;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    background-color: rgb(157, 36, 36);
-    color:rgb(248, 243, 243);
-    justify-content: center;
-    font-weight: bold;
+    transition: all 0.3s ease;
 }
+
+.navbar-links .account-logout:hover {
+    background: #d14343;
+    color: white;
+}
+
+/* Responsive design */
 
 @media (max-width: 900px) {
 
@@ -132,6 +195,15 @@
         flex: 2;
         justify-content: flex-end;
         gap: 10px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .account-dropdown {
+        width: 260px;
+        right: -5px;
     }
 
 }
